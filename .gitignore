@@ -1,0 +1,42 @@
+
+# Python environments
+venv/
+venv313/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# React dependencies and builds
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Large image datasets
+data/raw/**/*.png
+data/raw/**/*.jpg
+data/raw/**/*.jpeg
+data/processed/
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+# Exclude facial image datasets
+data/raw/skin/
+data/processed/
+
+# Unnecessary backup and unused datasets
+backend/services/recommendation_service_backup.py
+data/raw/interactions.csv
+data/raw/skincare_products_clean.csv
