@@ -4,7 +4,7 @@ import './App.css'
 
 const API_BASE_URL = (
   import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
-).replace(/\\/$/, '')
+).replace(/\/$/, '')
 const API_URL = `${API_BASE_URL}/predict`
 
 const skinConcerns = [
