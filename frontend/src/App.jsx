@@ -2,10 +2,14 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 
+<<<<<<< HEAD
 const API_BASE_URL = (
   import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
 ).replace(/\/$/, '')
 const API_URL = `${API_BASE_URL}/predict`
+=======
+const API_URL = 'https://dermacare-skin-api.onrender.com/predict'
+>>>>>>> 9c90a65 (Update frontend API and backend CORS)
 
 const skinConcerns = [
   'Redness',
