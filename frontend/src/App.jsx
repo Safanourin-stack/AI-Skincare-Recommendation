@@ -3,10 +3,7 @@ import { useEffect, useState } from 'react'
 import './App.css'
 
 
-const API_BASE_URL = (
-  import.meta.env.VITE_API_URL ||
-  'https://dermacare-skin-api.onrender.com'
-).replace(/\/$/, '')
+const API_BASE_URL = 'https://dermacare-api-k19p.onrender.com'
 
 const API_URL = `${API_BASE_URL}/predict`
 
