@@ -20,6 +20,7 @@ app = FastAPI(title="AI Skincare Recommendation API")
 
 # Allow local development and the deployed Vercel frontend.
 # FRONTEND_ORIGINS may contain one or more comma-separated custom origins.
+# Allow local development and deployed Vercel frontends
 frontend_origins = [
     origin.strip()
     for origin in os.getenv("FRONTEND_ORIGINS", "").split(",")
@@ -31,6 +32,8 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:5173",
         "http://localhost:5174",
+        "https://ai-skincare-recommendatione.vercel.app",
+        "https://dermacare-alpha.vercel.app",
         *frontend_origins,
     ],
     allow_origin_regex=r"https://.*\.vercel\.app",
@@ -38,7 +41,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
 
 
 # Load the trained skin-concern model
