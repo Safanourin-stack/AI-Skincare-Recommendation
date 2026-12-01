@@ -3,6 +3,7 @@ from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from PIL import Image
 from pathlib import Path
+import os
 import tensorflow as tf
 import numpy as np
 import io
@@ -17,14 +18,22 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 app = FastAPI(title="AI Skincare Recommendation API")
 
 
-# Allow requests from the React development server
+# Allow local development and the deployed Vercel frontend.
+# FRONTEND_ORIGINS may contain one or more comma-separated custom origins.
+frontend_origins = [
+    origin.strip()
+    for origin in os.getenv("FRONTEND_ORIGINS", "").split(",")
+    if origin.strip()
+]
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
         "http://localhost:5174",
+        *frontend_origins,
     ],
+    allow_origin_regex=r"https://.*\\.vercel\\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
